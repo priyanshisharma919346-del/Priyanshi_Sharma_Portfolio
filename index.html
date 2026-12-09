@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+portfolio_html_content = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -316,9 +316,15 @@
       margin-top: auto;
       color: var(--primary);
       font-weight: 900;
-      word-break: break-word;
+      word-break: break-all;
     }
     .repository-link:hover { color: var(--accent); }
+    .project-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
     .education-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -385,12 +391,11 @@
       </nav>
     </div>
   </header>
-
   <main>
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow">AI Engineer Portfolio</div>
+          <div class="eyebrow">Generative AI Engineer Portfolio</div>
           <h1>Priyanshi <span>Sharma</span></h1>
           <p class="hero-description">
             AI Engineer specializing in Generative AI, production RAG pipelines, multi-agent orchestration, FastAPI deployment, Python, SQL and data analytics.
@@ -416,7 +421,6 @@
         </div>
       </div>
     </section>
-
     <section class="section" id="about">
       <div class="container">
         <div class="eyebrow">Profile</div>
@@ -424,8 +428,7 @@
         <div class="two-column">
           <div class="panel">
             <p>
-              Priyanshi Sharma is an MCA candidate at Amity University, pursuing the final semester of the 2025–2027 program.
-              She is an AI Engineer focused on Generative AI, production RAG pipelines, multi-agent orchestration, FastAPI, Python, SQL and data analytics.
+              Priyanshi Sharma is an MCA candidate at Amity University, pursuing the final semester of the 2025–2027 program. She is an AI Engineer focused on Generative AI, production RAG pipelines, multi-agent orchestration, FastAPI, Python, SQL and data analytics.
             </p>
             <p>
               She builds enterprise data-extraction tools with Azure OpenAI, Python, SQL and vector databases, including Pinecone and ChromaDB.
@@ -454,7 +457,6 @@
         </div>
       </div>
     </section>
-
     <section class="section" id="skills">
       <div class="container">
         <div class="eyebrow">Technical Skills</div>
@@ -480,6 +482,10 @@
             <span class="tag">NumPy</span>
             <span class="tag">Matplotlib</span>
             <span class="tag">Seaborn</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">Optuna</span>
+            <span class="tag">SMOTE</span>
+            <span class="tag">Power BI</span>
             <span class="tag">MySQL</span>
             <span class="tag">Playwright</span>
             <span class="tag">ETL Pipelines</span>
@@ -492,21 +498,30 @@
         </div>
       </div>
     </section>
-
     <section class="section" id="experience">
       <div class="container">
         <div class="eyebrow">Professional Experience</div>
         <h2>Experience in AI, automation and analytics.</h2>
         <div class="timeline">
           <article class="timeline-card">
-            <h3>Data & AI Analyst | Reckitt</h3>
-            <div class="date">July 2024 – April 2026</div>
+            <h3>Generative AI Engineer | Reckitt Benckiser</h3>
+            <div class="date">Jul 2024 – Apr 2026</div>
             <ul>
-              <li>Automated Azure OpenAI data pipelines for 5+ brand campaigns, saving 15+ hours weekly and reducing report-generation time by 40%.</li>
-              <li>Engineered context-aware RAG pipelines with Python, LangChain and Pinecone, enabling sub-second document queries with 95% retrieval accuracy across 10,000+ files.</li>
-              <li>Optimized marketing analytics workflows with Python ETL scripts and SQL queries, increasing lead-conversion tracking accuracy by 25%.</li>
-              <li>Built and deployed interactive Streamlit and FastAPI dashboards for 20+ active users, improving log-diagnostic speed by 30%.</li>
+              <li>Implemented RAG pipelines using Python and LangChain to process enterprise documents, generate embeddings, and retrieve relevant information from Pinecone.</li>
+              <li>Automated campaign reporting using Azure OpenAI and SQL, reducing report preparation time by 40% and saving 15+ hours per week.</li>
+              <li>Analyzed campaign KPIs, promoter productivity, and sales funnels using SQL to support marketing decisions.</li>
+              <li>Developed Streamlit and FastAPI analytics applications to monitor campaigns and improve lead-conversion tracking by 25%.</li>
             </ul>
+            <div style="margin-top: 12px;">
+              <span class="label" style="display: inline; margin-right: 5px;">Tools Used:</span>
+              <span class="tag">Python</span>
+              <span class="tag">LangChain</span>
+              <span class="tag">Pinecone</span>
+              <span class="tag">Azure OpenAI</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">FastAPI</span>
+            </div>
           </article>
           <article class="timeline-card">
             <h3>Process & Data Executive | StarTek-Aegis</h3>
@@ -520,71 +535,174 @@
         </div>
       </div>
     </section>
-
     <section class="section" id="projects">
       <div class="container">
         <div class="eyebrow">Selected Projects</div>
         <h2>Featured work and case studies.</h2>
         <div class="projects-grid">
+          <!-- Project 1: Vectra AI IT Support -->
           <article class="project-card">
             <div class="project-number">01</div>
+            <h3>Vectra AI IT Support</h3>
+            <div>
+              <div class="label">Summary</div>
+              <p>Vectra AI — Agentic RAG IT Support: A bounded, tool-using workflow designed to mask personal data, utilize a Groq search planner, execute local BM25 retrieval from a bundled knowledge base, provide grounded answers, and run independent Groq evidence verification.</p>
+            </div>
+            <div>
+              <div class="label">Workflow & Setup</div>
+              <p>Uses an agentic workflow (not an autonomous multi-agent framework) with PowerShell setup. Performs local searches using markdown files without any database requirements. Tested via unittest and validation scripts.</p>
+            </div>
+            <div>
+              <div class="label">Technology</div>
+              <div class="tag-list">
+                <span class="tag">Python 3.11+</span>
+                <span class="tag">Streamlit</span>
+                <span class="tag">Groq Cloud API</span>
+                <span class="tag">BM25 Retrieval</span>
+                <span class="tag">PII Masking</span>
+                <span class="tag">Unittest</span>
+              </div>
+            </div>
+            <div>
+              <div class="label">Limitations</div>
+              <p>LLM verification is probabilistic; uses regex masking; enforces P1 escalation via deterministic policies in production.</p>
+            </div>
+            <div class="project-links">
+              <a class="repository-link" href="https://github.com/priyanshisharma919346-del/Vectra-AI-IT-Support" target="_blank" rel="noopener">View GitHub Repository &rarr;</a>
+              <a class="repository-link" href="https://vectra-ai-it-support-7p2wcgv9ezzkreycmg2rhh.streamlit.app/" target="_blank" rel="noopener">Live Streamlit Demo &rarr;</a>
+            </div>
+          </article>
+          <!-- Project 2: Credit-Wise Automated Loan Risk & Eligibility System -->
+          <article class="project-card">
+            <div class="project-number">02</div>
+            <h3>Credit-Wise Automated Loan Risk & Eligibility System</h3>
+            <div>
+              <div class="label">Summary</div>
+              <p>An end-to-end Machine Learning classification pipeline designed to analyze credit eligibility and predict default risks using financial applicant data.</p>
+            </div>
+            <div>
+              <div class="label">Key Features & Workflow</div>
+              <p>Data Preprocessing & EDA with RobustScaler. Class Imbalance handling with SMOTE. Automated hyperparameter tuning via Optuna. Integrated into an executive Power BI dashboard.</p>
+            </div>
+            <div>
+              <div class="label">Technology & BI</div>
+              <div class="tag-list">
+                <span class="tag">Python</span>
+                <span class="tag">Pandas</span>
+                <span class="tag">NumPy</span>
+                <span class="tag">Scikit-learn</span>
+                <span class="tag">Optuna</span>
+                <span class="tag">SMOTE</span>
+                <span class="tag">SQL</span>
+                <span class="tag">Power BI</span>
+              </div>
+            </div>
+            <div>
+              <div class="label">Results</div>
+              <p>Achieved 92% Classification Accuracy in predicting high-risk default applicants and reduced manual underwriting risk evaluation time.</p>
+            </div>
+            <div class="project-links">
+              <a class="repository-link" href="https://github.com/priyanshisharma919346-del/credit-loan-approvals-" target="_blank" rel="noopener">View Code Repository &rarr;</a>
+            </div>
+          </article>
+          <!-- Project 3: Medical Insurance Cost Prediction using Linear Regression -->
+          <article class="project-card">
+            <div class="project-number">03</div>
+            <h3>Medical Insurance Cost Prediction using Linear Regression</h3>
+            <div>
+              <div class="label">Summary</div>
+              <p>An end-to-end Data Science project built in Python to predict individual medical insurance charges based on demographic and health indicators (Age, BMI, Smoking Habits, Region, etc.).</p>
+            </div>
+            <div>
+              <div class="label">Workflow & Steps</div>
+              <p>Exploratory Data Analysis (EDA) to visualize features, Preprocessing & Feature Encoding (One-Hot / Label Encoding), Model Building using Multiple Linear Regression, and evaluation.</p>
+            </div>
+            <div>
+              <div class="label">Technology</div>
+              <div class="tag-list">
+                <span class="tag">Python</span>
+                <span class="tag">Pandas</span>
+                <span class="tag">NumPy</span>
+                <span class="tag">Scikit-learn</span>
+                <span class="tag">Matplotlib</span>
+                <span class="tag">Seaborn</span>
+                <span class="tag">Multiple Linear Regression</span>
+              </div>
+            </div>
+            <div>
+              <div class="label">Key Findings & Insights</div>
+              <p>Smoker status is found to be the single highest predictor of medical costs. Age & BMI show a strong positive correlation with increased insurance premiums.</p>
+            </div>
+            <div class="project-links">
+              <a class="repository-link" href="https://github.com/priyanshisharma919346-del/Medical-Insurance-Cost-Prediction-using-Linear-Regression" target="_blank" rel="noopener">View Code Repository &rarr;</a>
+            </div>
+          </article>
+          <!-- Project 4: House Price Prediction Model -->
+          <article class="project-card">
+            <div class="project-number">04</div>
+            <h3>House Price Prediction Model</h3>
+            <div>
+              <div class="label">Summary</div>
+              <p>This project predicts house prices using Linear Regression based on various features such as lot area, building type, overall condition, year built, and basement area.</p>
+            </div>
+            <div>
+              <div class="label">Project Workflow</div>
+              <p>Conducts data cleaning, missing value resolution (filling targets with mean, dropping residual nulls), One-Hot Encoding on categorical attributes, Train-Test split, and robust evaluation with StandardScaler pipeline.</p>
+            </div>
+            <div>
+              <div class="label">Technology</div>
+              <div class="tag-list">
+                <span class="tag">Python</span>
+                <span class="tag">Pandas</span>
+                <span class="tag">NumPy</span>
+                <span class="tag">Scikit-learn</span>
+                <span class="tag">StandardScaler</span>
+                <span class="tag">Linear Regression</span>
+                <span class="tag">Matplotlib</span>
+              </div>
+            </div>
+            <div>
+              <div class="label">Model Performance Metrics</div>
+              <p>R² Score: 0.3741 | MAE: 30,829.94 | RMSE: 41,138.56 | MAPE: 18.74% (Both Baseline and Scaled validation).</p>
+            </div>
+            <div class="project-links">
+              <a class="repository-link" href="https://github.com/priyanshisharma919346-del/House_price_prediction" target="_blank" rel="noopener">View Code Repository &rarr;</a>
+            </div>
+          </article>
+          <!-- Project 5: Enterprise RAG AI Assistant & Semantic Document Search -->
+          <article class="project-card">
+            <div class="project-number">05</div>
             <h3>Enterprise RAG AI Assistant & Semantic Document Search</h3>
             <div>
               <div class="label">Summary</div>
-              <p>An end-to-end Retrieval-Augmented Generation application for querying unstructured PDF and document content and generating context-aware responses using vector embeddings and large language models.</p>
+              <p>An end-to-end Retrieval-Augmented Generation (RAG) AI application designed to query unstructured documents (PDFs, docs) and generate accurate, context-aware responses using vector embeddings and LLMs.</p>
             </div>
             <div>
-              <div class="label">Workflow</div>
-              <p>Ingests complex PDF documents, splits text into semantic chunks, generates dense embeddings, stores them in ChromaDB or FAISS, performs k-NN semantic retrieval and provides a Streamlit question-answering interface.</p>
+              <div class="label">Key Features & Architecture</div>
+              <p>Implements semantic splitting, vector generation, and k-NN search to match context. Built with strict reference citations to focus on zero-hallucinations and restrict LLM responses strictly to indexed sources.</p>
             </div>
             <div>
-              <div class="label">Technology</div>
+              <div class="label">Tech Stack & Frameworks</div>
               <div class="tag-list">
                 <span class="tag">Python</span>
-                <span class="tag">LangChain</span>
-                <span class="tag">LlamaIndex</span>
-                <span class="tag">OpenAI</span>
-                <span class="tag">HuggingFace</span>
-                <span class="tag">ChromaDB</span>
-                <span class="tag">FAISS</span>
+                <span class="tag">LangChain / LlamaIndex</span>
+                <span class="tag">ChromaDB / FAISS</span>
+                <span class="tag">OpenAI / HuggingFace</span>
                 <span class="tag">FastAPI</span>
                 <span class="tag">Streamlit</span>
-                <span class="tag">PyPDF2</span>
               </div>
             </div>
             <div>
-              <div class="label">Result</div>
-              <p>Accelerated information extraction from dense corporate documents by up to 35%.</p>
+              <div class="label">Impact & Business Value</div>
+              <p>Accelerates information extraction from dense corporate documents by up to 35% with fully verified contextual references.</p>
             </div>
-            <a class="repository-link" href="https://github.com/priyanshisharma919346-del/Priya" target="_blank" rel="noopener">View Code Repository →</a>
-          </article>
-
-          <article class="project-card">
-            <div class="project-number">02</div>
-            <h3>Automated Web Data Scraper & Analytics Dashboard</h3>
-            <div>
-              <div class="label">Summary</div>
-              <p>Developed automated web scrapers with Playwright and Python to ingest more than 20,000 daily records into MySQL and support an analytics workflow.</p>
+            <div class="project-links">
+              <a class="repository-link" href="https://github.com/priyanshisharma919346-del/Enterprise-RAG-AI-Assistant-Semantic-Document-Search" target="_blank" rel="noopener">View Code Repository &rarr;</a>
             </div>
-            <div>
-              <div class="label">Technology</div>
-              <div class="tag-list">
-                <span class="tag">Python</span>
-                <span class="tag">Playwright</span>
-                <span class="tag">MySQL</span>
-                <span class="tag">Data Analytics</span>
-              </div>
-            </div>
-            <div>
-              <div class="label">Result</div>
-              <p>Improved market-data refresh rates by 50%.</p>
-            </div>
-            <span class="repository-link">Repository link not provided yet</span>
           </article>
         </div>
       </div>
     </section>
-
     <section class="section" id="education">
       <div class="container">
         <div class="eyebrow">Education & Training</div>
@@ -597,13 +715,12 @@
           </article>
           <article class="education-card">
             <h3>Bachelor of Computer Applications</h3>
-            <div class="date">School of Management Sciences | 2019–2022</div>
+            <div class="date">Indira Gandhi National Open University | 2019–2022</div>
             <p>Foundation in computer applications and software development.</p>
           </article>
         </div>
       </div>
     </section>
-
     <section class="section" id="contact">
       <div class="container">
         <div class="contact-box">
@@ -620,11 +737,9 @@
       </div>
     </section>
   </main>
-
   <footer>
     © <span id="year"></span> Priyanshi Sharma. All rights reserved.
   </footer>
-
   <script>
     const menuButton = document.getElementById("menuButton");
     const navLinks = document.getElementById("navLinks");
@@ -639,4 +754,25 @@
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
-</html>
+</html>"""
+
+with open('portfolio.html', 'w', encoding='utf-8') as f:
+    f.write(portfolio_html_content)
+
+from google.colab import files
+import ipywidgets as widgets
+from IPython.display import display
+
+# Direct download button widget setup
+button = widgets.Button(
+    description='Download Portfolio (HTML)',
+    button_style='success',
+    tooltip='Click to download your portfolio file directly',
+    icon='download'
+)
+
+def on_button_clicked(b):
+    files.download('portfolio.html')
+
+button.on_click(on_button_clicked)
+display(button)
